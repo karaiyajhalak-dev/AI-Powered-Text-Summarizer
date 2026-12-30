@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Summarizer</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>AI Text Summarizer</h1>
+
+<p class="description">
+    Transform long text into short, meaningful summaries using AI.
+</p>
+
+<div class="container">
+
+    <form th:action="@{/summarize}" method="post">
+
+        <!-- Original Text Box -->
+        <div class="box">
+
+            <h3>Original Text</h3>
+
+
+            <label for="wordCount">Choose Summary Word Count:</label>
+
+            <select name="wordCount" id="wordCount"
+                    th:value="${wordCount}">
+
+                <option value="50"
+                        th:selected="${wordCount == null or wordCount == 50}">
+                    50 words
+                </option>
+
+                <option value="100"
+                        th:selected="${wordCount == 100}">
+                    100 words
+                </option>
+
+                <option value="150"
+                        th:selected="${wordCount == 150}">
+                    150 words
+                </option>
+
+                <option value="200"
+                        th:selected="${wordCount == 200}">
+                    200 words
+                </option>
+
+                <option value="300"
+                        th:selected="${wordCount == 300}">
+                    300 words
+                </option>
+
+            </select>
+
+            <!-- Error Message -->
+            <p th:if="${error}"
+               th:text="${error}"
+               style="color: #ef4444;">
+            </p>
+
+            <textarea
+                    name="text"
+                    placeholder="Paste your long text here..."
+                    required
+                    th:text="${originalText}">
+                </textarea>
+
+            <button type="submit">Summarize Text</button>
+
+        </div>
+
+        <!-- Summarized Text Box -->
+        <div class="box">
+
+            <h3>Summarized Text</h3>
+
+            <textarea
+                    id="summaryText"
+                    placeholder="Your AI-generated summary will appear here..."
+                    readonly
+                    th:text="${summary}">
+    </textarea>
+
+            <button type="button"
+                    class="copy-btn"
+                    onclick="copySummary()"
+                    th:disabled="${summary == null or summary.isEmpty()}">
+                Copy Summary
+            </button>
+
+            <button type="button" class="clear-btn" onclick="clearAll()">
+                Clear All
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function copySummary() {
+
+        const summary = document.getElementById("summaryText");
+
+        navigator.clipboard.writeText(summary.value)
+            .then(() => {
+                alert("Summary copied successfully!");
+            })
+            .catch(() => {
+                alert("Unable to copy summary. Please try again.");
+            });
+    }
+
+   function clearAll() {
+
+    document.getElementById("summaryText").value = "";
+
+    document.querySelector('textarea[name="text"]').value = "";
+
+    document.getElementById("wordCount").selectedIndex = 0;
+
+    document.querySelector(".copy-btn").disabled = true;
+}
+</script>
+
+</body>
+</html>
